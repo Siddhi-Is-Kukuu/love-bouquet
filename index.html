@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Kukuu ♡</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-phase="intro">
+<div id="fx" aria-hidden="true"></div>
+
+<main class="scene">
+  <!-- Scene 1: introduction -->
+  <section class="intro" id="intro">
+    <p class="small">A little something for you…</p>
+    <h1>For my Kukuu ♡</h1>
+    <button id="start" class="btn" type="button">Open your little surprise</button>
+  </section>
+
+  <!-- Scenes 2–3: flowers and bouquet (all hand-drawn SVG) -->
+  <div class="bq" id="bq">
+    <svg id="art" viewBox="0 0 480 560" role="img" aria-label="A bouquet of sunflowers, tulips and deep red roses in blush wrapping paper, tied with a heart ribbon">
+      <defs>
+        <radialGradient id="gC" cx=".4" cy=".35"><stop offset="0" stop-color="#8a5a24"/><stop offset="1" stop-color="#3a1f0a"/></radialGradient>
+        <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9d8e"/><stop offset="1" stop-color="#e5526f"/></linearGradient>
+        <radialGradient id="gG"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f6dcd2"/></linearGradient>
+        <radialGradient id="gR" cx=".5" cy=".3"><stop offset="0" stop-color="#d4254b"/><stop offset="1" stop-color="#8e0f2b"/></radialGradient>
+        <radialGradient id="gR2" cx=".5" cy=".3"><stop offset="0" stop-color="#e8426a"/><stop offset="1" stop-color="#b3153a"/></radialGradient>
+        <path id="lf" d="M0 0C-26 0-42-22-46-48C-20-46-2-28 0 0Z" fill="#7f9f72" stroke="#5f8553" stroke-width="1"/>
+      </defs>
+      <g class="wb"><path d="M240 540L70 330Q155 305 240 338Q325 305 410 330Z" fill="url(#gP)" stroke="#e8c9bf"/></g>
+      <g id="flowers"></g>
+      <g class="wl"><path d="M240 536L84 342Q160 392 246 386Z" fill="#fbe7de" stroke="#e4c3b8"/><path d="M240 536L130 372" stroke="#e9cfc6" fill="none"/></g>
+      <g class="wr"><path d="M240 536L396 342Q320 392 234 386Z" fill="#f8dcd3" stroke="#e4c3b8"/><path d="M240 536L350 372" stroke="#e9cfc6" fill="none"/></g>
+      <g class="rb">
+        <circle class="glow" cx="240" cy="398" r="40" fill="url(#gG)"/>
+        <path class="band" pathLength="1" d="M122 382Q240 414 358 382" fill="none" stroke="#c8365a" stroke-width="9" stroke-linecap="round"/>
+        <g class="knot">
+          <path d="M240 404Q222 436 206 462M240 404Q258 436 274 462" fill="none" stroke="#b02a4d" stroke-width="6" stroke-linecap="round"/>
+          <path d="M0 9C-22-6-15-26 0-15 15-26 22-6 0 9Z" transform="translate(240 398)" fill="#d23d62"/>
+          <ellipse cx="232" cy="392" rx="4" ry="2.5" fill="#fff" opacity=".5" transform="rotate(-30 232 392)"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Scene 4: envelope -->
+  <div class="envw" id="envw">
+    <p class="note">I saved a little note for you, Kukuu.</p>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
+      <div class="sheet"></div><div class="pocket"></div><div class="flap"></div><span class="seal" aria-hidden="true">♥</span>
+    </div>
+  </div>
+</main>
+
+<!-- Scene 5: the letter -->
+<div class="ovl" id="ovl" hidden>
+  <article class="paper" role="dialog" aria-modal="true" aria-labelledby="lt">
+    <header>
+      <span id="lt" class="hand">A letter for Kukuu</span>
+      <span><button id="edit" class="lnk" type="button">Edit note</button> <button id="close" class="lnk" type="button">Close ✕</button></span>
+    </header>
+    <div id="body" class="body"></div>
+    <textarea id="ta" hidden aria-label="Edit your note"></textarea>
+    <p class="row" id="saveRow" hidden><button id="save" class="btn" type="button">Save as .txt</button></p>
+    <p class="orn" aria-hidden="true">♡</p>
+  </article>
+</div>
+
+<nav class="ctl">
+  <button id="skip" class="lnk" type="button">Skip animation</button>
+  <button id="replay" class="lnk" type="button">Replay the flowers</button>
+</nav>
+<footer>
+  <span></span>
+  <span>Made with love, for Kukuu</span>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="letter.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
